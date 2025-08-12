@@ -1,0 +1,109 @@
+#include <iostream>
+
+/*class setting*/
+class daily {
+private:
+	int year_;
+	int month_;
+	int day_;
+public:
+	void SetDate(int year, int month, int day) {
+		year_ = year;
+		month_ = month;
+		day_ = day;
+	}
+	void SetDate2(int year, int month, int day) {
+		year = year_;
+		month = month_;
+		day = day_;
+	}
+	void AddDay() {
+		day_++;
+		while (day_ > MaxDay(month_))
+		{
+			day_ -= MaxDay(month_);
+			AddMonth();
+		}
+	}
+	int MaxDay(int month) {
+		switch (month) {
+		case 1: case 3: case 5: case 7: case 8: case 10: case 12:
+			return 31;
+		case 4: case 6: case 9: case 11:
+			return 30;
+		case 2:
+			return 28;
+		default:
+			break;
+		}
+	} // month - day
+	void AddMonth() {
+		month_++;
+		if (month_ > 12) {
+			month_ = 1;
+			AddYear();
+		}
+
+	}
+		void AddYear() {
+			year_++;
+	}
+		void ShowDate() {
+			std::cout << year_ << "year " << month_ << "month " << day_ << "day" << std::endl;
+		}
+		
+};
+
+int main() {
+	/* write date */
+	daily Daily;
+	int year, month, day;
+	for (;;) {
+		std::cout << "write current date" << std::endl;
+		std::cin >> year >> month >> day;
+		if (month < 0 || month > 12) {
+			std::cout << "wrong date. please rewrite" << std::endl;
+			continue;
+		} // wrong month checking
+		if (Daily.MaxDay(month) < day) {
+			std::cout << "wrong date. please rewrite" << std::endl;
+			continue;
+		} // wrong day checking
+		break;
+	}
+	/*main system*/
+	Daily.SetDate(year, month, day);
+	std::cout << year << "year " << month << "month " << day << "day" << std::endl;
+	for (;;) {
+		std::cout << "1. year+ " << "2. month+ " << "3. day+ " << "4. see current date" << "5. exit program" << std::endl;
+		for (;;) {
+			int input;
+			std::cin >> input;
+			switch (input) {
+			case 1:
+				Daily.AddYear();
+				Daily.SetDate2(year, month, day);
+				std::cout << "complete year+" << std::endl;
+				break;
+			case 2:
+				Daily.AddMonth();
+				Daily.SetDate2(year, month, day);
+				std::cout << "complete month+" << std::endl;
+				break;
+			case 3:
+				Daily.AddDay();
+				Daily.SetDate2(year, month, day);
+				std::cout << "complete day+" << std::endl;
+				break;
+			case 4:
+				Daily.ShowDate();
+				break;
+			case 5:
+				exit(0);
+			default:
+				std::cout << "wrong date. please rewrite" << std::endl;
+				continue;
+			}
+		}
+	}
+}
